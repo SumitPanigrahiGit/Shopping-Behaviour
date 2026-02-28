@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  shopper-analysis:
+    build: .
+    container_name: shopper-behavior-analysis
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    command: streamlit run app/dashboard.py --server.port=8501 --server.address=0.0.0.0
